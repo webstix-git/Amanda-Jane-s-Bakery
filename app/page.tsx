@@ -61,10 +61,18 @@ export default function HomePage() {
             Hand-decorated sugar cookies, custom cakes, and small-batch sweets
             made for celebrations across Berrien County.
           </p>
-          <div className="btn-row">
+          <div className="btn-row hero-btn-row">
             <Link href="/menu" className="btn-ghost">
               View the Menu
             </Link>
+            <a
+              href={site.facebook}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hero-facebook-note"
+            >
+              Follow us on Facebook for opening hours and updates.
+            </a>
           </div>
         </div>
       </section>

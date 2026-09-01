@@ -431,6 +431,31 @@ h3 {
   gap: 16px;
 }
 
+.hero-btn-row {
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 20px;
+}
+
+.hero-btn-row .btn-ghost {
+  flex-shrink: 0;
+}
+
+.hero-facebook-note {
+  font-size: 17px;
+  line-height: 1.5;
+  color: #f4f0e8;
+  text-decoration: underline;
+  text-decoration-color: rgba(244, 240, 232, 0.45);
+  text-underline-offset: 3px;
+  white-space: nowrap;
+}
+
+.hero-facebook-note:hover {
+  color: var(--gold);
+  text-decoration-color: currentColor;
+}
+
 /* ── Home hero ── */
 .hero {
   position: relative;
@@ -1427,6 +1452,22 @@ h3 {
   font-size: 19px;
   color: var(--muted-3);
   max-width: 26ch;
+}
+
+.footer-facebook-note {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--muted);
+  text-decoration: underline;
+  text-decoration-color: rgba(244, 240, 232, 0.28);
+  text-underline-offset: 3px;
+  max-width: 32ch;
+}
+
+.footer-facebook-note:hover {
+  color: var(--gold);
+  text-decoration-color: currentColor;
 }
 
 .footer-col {
@@ -2495,6 +2536,20 @@ h3 {
   .btn-ghost,
   .btn-outline {
     width: 100%;
+  }
+
+  .hero-btn-row .btn-ghost {
+    width: auto;
+  }
+
+  .hero-btn-row {
+    flex-wrap: nowrap;
+    gap: 14px;
+  }
+
+  .hero-facebook-note {
+    font-size: 14px;
+    white-space: nowrap;
   }
 
   .footer-legal-line {

@@ -28,6 +28,14 @@ export function Footer() {
             height={150}
           />
           <p>Baking the world a better place, one cookie at a time.</p>
+          <a
+            href={site.facebook}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="footer-facebook-note"
+          >
+            Follow us on Facebook for opening hours and updates.
+          </a>
         </div>
 
         <div className="footer-col">
