@@ -5,7 +5,7 @@ import { Turnstile, type TurnstileHandle } from "@/components/forms/Turnstile";
 import { ensureCaptcha } from "@/lib/ensure-captcha";
 import { forms, thankYouPath, thankYouUrl } from "@/lib/forms";
 
-export function ContactForm() {
+export function ContactForm({ siteKey }: { siteKey?: string }) {
   const [status, setStatus] = useState("");
   const [sending, setSending] = useState(false);
   const turnstileRef = useRef<TurnstileHandle>(null);
@@ -73,7 +73,7 @@ export function ContactForm() {
         />
       </label>
 
-      <Turnstile ref={turnstileRef} />
+      <Turnstile ref={turnstileRef} siteKey={siteKey} />
 
       <div className="form-actions">
         <button className="btn-gold" type="submit" disabled={sending}>

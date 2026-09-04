@@ -177,7 +177,7 @@ export default function CateringPage() {
               reply within two business days with next steps.
             </p>
           </div>
-          <OrderForm />
+          <OrderForm siteKey={process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY} />
         </div>
       </section>
     </>

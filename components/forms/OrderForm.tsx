@@ -14,7 +14,7 @@ const items = [
   { value: "other", label: "Something else" },
 ];
 
-export function OrderForm() {
+export function OrderForm({ siteKey }: { siteKey?: string }) {
   const [fileName, setFileName] = useState("");
   const [status, setStatus] = useState("");
   const [sending, setSending] = useState(false);
@@ -123,7 +123,7 @@ export function OrderForm() {
         </label>
       </div>
 
-      <Turnstile ref={turnstileRef} />
+      <Turnstile ref={turnstileRef} siteKey={siteKey} />
 
       <div className="form-actions">
         <button className="btn-gold" type="submit" disabled={sending}>

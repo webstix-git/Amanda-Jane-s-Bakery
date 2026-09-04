@@ -100,7 +100,7 @@ export default function ContactPage() {
               </a>
             </div>
           </div>
-          <ContactForm />
+          <ContactForm siteKey={process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY} />
         </div>
       </section>
 
