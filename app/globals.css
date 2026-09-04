@@ -1403,6 +1403,16 @@ h3 {
   display: none;
 }
 
+.turnstile-field {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.turnstile-widget {
+  min-height: 65px;
+}
+
 .form-actions {
   display: flex;
   flex-wrap: wrap;

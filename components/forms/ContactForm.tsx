@@ -1,28 +1,41 @@
 "use client";
 
-import { FormEvent, useState } from "react";
+import { FormEvent, useRef, useState } from "react";
+import { Turnstile, type TurnstileHandle } from "@/components/forms/Turnstile";
+import { ensureCaptcha } from "@/lib/ensure-captcha";
 import { forms, thankYouPath, thankYouUrl } from "@/lib/forms";
 
 export function ContactForm() {
   const [status, setStatus] = useState("");
   const [sending, setSending] = useState(false);
+  const turnstileRef = useRef<TurnstileHandle>(null);
 
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const form = e.currentTarget;
     const data = new FormData(form);
+    const token =
+      turnstileRef.current?.getToken() ||
+      String(data.get("cf-turnstile-response") || "");
+
     setSending(true);
     setStatus("Sending your message...");
 
     try {
+      await ensureCaptcha(token);
       const res = await fetch(forms.contact, {
         method: "POST",
         body: data,
       });
       if (!res.ok && !res.redirected) throw new Error("Request failed");
       window.location.assign(thankYouPath);
-    } catch {
-      setStatus("We couldn't send your message. Please call or email us instead.");
+    } catch (err) {
+      turnstileRef.current?.reset();
+      setStatus(
+        err instanceof Error && err.message === "captcha"
+          ? "Please complete the captcha and try again."
+          : "We couldn't send your message. Please call or email us instead.",
+      );
       setSending(false);
     }
   }
@@ -59,6 +72,8 @@ export function ContactForm() {
           placeholder="Share your question or tell us what you're planning."
         />
       </label>
+
+      <Turnstile ref={turnstileRef} />
 
       <div className="form-actions">
         <button className="btn-gold" type="submit" disabled={sending}>
