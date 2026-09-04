@@ -2,18 +2,43 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { OrderForm } from "@/components/forms/OrderForm";
+import { JsonLd } from "@/components/shared/JsonLd";
 import { PageHero } from "@/components/shared/PageHero";
+import { bakeryId, webPageGraph } from "@/lib/schema";
+import { canonicalUrl, pageMetadata } from "@/lib/seo";
 import { site } from "@/lib/site";
 
-export const metadata: Metadata = {
+const description =
+  "Custom cakes, sugar cookie sets, and full dessert tables for weddings, galas, and corporate events across Berrien County. Two weeks' notice. Delivery and setup available.";
+
+export const metadata: Metadata = pageMetadata({
+  path: "/catering",
   title: "Catering & Custom Orders",
-  description:
-    "Custom cakes, sugar cookie sets, and full dessert tables for weddings, galas, and corporate events across Berrien County. Two weeks' notice. Delivery and setup available.",
-};
+  description,
+});
 
 export default function CateringPage() {
   return (
     <>
+      <JsonLd
+        data={webPageGraph({
+          path: "/catering",
+          title: "Catering & Custom Orders",
+          description,
+          crumb: "Catering",
+          extra: [
+            {
+              "@type": "Service",
+              name: "Catering & Custom Orders",
+              url: canonicalUrl("/catering"),
+              serviceType: "Custom bakery catering",
+              provider: { "@id": bakeryId },
+              areaServed: site.address.region,
+              description,
+            },
+          ],
+        })}
+      />
       <PageHero
         crumb="Catering"
         title="Catering & Custom Orders"

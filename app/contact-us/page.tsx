@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { ContactForm } from "@/components/forms/ContactForm";
+import { JsonLd } from "@/components/shared/JsonLd";
 import { PageHero } from "@/components/shared/PageHero";
 import {
   FacebookIcon,
@@ -9,17 +10,31 @@ import {
   PhoneIcon,
   PinIcon,
 } from "@/components/ui/Icons";
+import { webPageGraph } from "@/lib/schema";
+import { pageMetadata } from "@/lib/seo";
 import { site } from "@/lib/site";
 
-export const metadata: Metadata = {
+const description =
+  "Contact Amanda Jane's Bakery in St. Joseph, Michigan. By appointment. Custom order inquiries for cookies, cakes, and catering across Berrien County.";
+
+export const metadata: Metadata = pageMetadata({
+  path: "/contact-us",
   title: "Contact Us",
-  description:
-    "Contact Amanda Jane's Bakery in St. Joseph, Michigan. By appointment. Custom order inquiries for cookies, cakes, and catering across Berrien County.",
-};
+  description,
+});
 
 export default function ContactPage() {
   return (
     <>
+      <JsonLd
+        data={webPageGraph({
+          path: "/contact-us",
+          title: "Contact Us",
+          description,
+          crumb: "Contact Us",
+          type: "ContactPage",
+        })}
+      />
       <PageHero
         crumb="Contact Us"
         title="Contact Us"

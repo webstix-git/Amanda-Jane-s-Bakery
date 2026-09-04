@@ -1,19 +1,42 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { JsonLd } from "@/components/shared/JsonLd";
 import { PageHero } from "@/components/shared/PageHero";
 import { FacebookIcon, InstagramIcon } from "@/components/ui/Icons";
+import { bakeryId, webPageGraph } from "@/lib/schema";
+import { pageMetadata } from "@/lib/seo";
 import { site } from "@/lib/site";
 
-export const metadata: Metadata = {
+const description =
+  "Meet Amanda Jane and learn about her St. Joseph, Michigan bakery, known for hand-decorated sugar cookies, custom cakes, and small-batch treats.";
+
+export const metadata: Metadata = pageMetadata({
+  path: "/about-us",
   title: "About Us",
-  description:
-    "Meet Amanda Jane and learn about her St. Joseph, Michigan bakery, known for hand-decorated sugar cookies, custom cakes, and small-batch treats.",
-};
+  description,
+});
 
 export default function AboutPage() {
   return (
     <>
+      <JsonLd
+        data={webPageGraph({
+          path: "/about-us",
+          title: "About Us",
+          description,
+          crumb: "About Us",
+          type: "AboutPage",
+          extra: [
+            {
+              "@type": "Person",
+              name: "Amanda Jane",
+              jobTitle: "Owner & Decorator",
+              worksFor: { "@id": bakeryId },
+            },
+          ],
+        })}
+      />
       <PageHero
         crumb="About Us"
         title="Our Story"

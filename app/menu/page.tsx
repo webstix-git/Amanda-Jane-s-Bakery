@@ -1,15 +1,21 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { JsonLd } from "@/components/shared/JsonLd";
 import { MenuPdfButton } from "@/components/shared/MenuPdfButton";
 import { PageHero } from "@/components/shared/PageHero";
+import { bakeryId, webPageGraph } from "@/lib/schema";
+import { canonicalUrl, pageMetadata } from "@/lib/seo";
 import { site } from "@/lib/site";
 
-export const metadata: Metadata = {
+const description =
+  "The current menu from Amanda Jane's Bakery in St. Joseph, Michigan. Download or view cookies, cakes, and everyday treats.";
+
+export const metadata: Metadata = pageMetadata({
+  path: "/menu",
   title: "Our Menu",
-  description:
-    "The current menu from Amanda Jane's Bakery in St. Joseph, Michigan. Download or view cookies, cakes, and everyday treats.",
-};
+  description,
+});
 
 const menuPages = [
   {
@@ -29,6 +35,22 @@ const menuPages = [
 export default function MenuPage() {
   return (
     <>
+      <JsonLd
+        data={webPageGraph({
+          path: "/menu",
+          title: "Our Menu",
+          description,
+          crumb: "Menu",
+          extra: [
+            {
+              "@type": "Menu",
+              name: "Amanda Jane's Bakery Menu",
+              url: canonicalUrl("/menu"),
+              provider: { "@id": bakeryId },
+            },
+          ],
+        })}
+      />
       <PageHero
         crumb="Menu"
         title="Our Menu"

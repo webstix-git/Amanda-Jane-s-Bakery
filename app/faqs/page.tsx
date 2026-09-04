@@ -1,12 +1,18 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { JsonLd } from "@/components/shared/JsonLd";
 import { PageHero } from "@/components/shared/PageHero";
+import { faqPageGraph } from "@/lib/schema";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+const description =
+  "Timelines, delivery, ingredients, and custom-order details at Amanda Jane's Bakery in St. Joseph, Michigan.";
+
+export const metadata: Metadata = pageMetadata({
+  path: "/faqs",
   title: "FAQs",
-  description:
-    "Timelines, delivery, ingredients, and custom-order details at Amanda Jane's Bakery in St. Joseph, Michigan.",
-};
+  description,
+});
 
 const faqs = [
   {
@@ -59,6 +65,14 @@ const faqs = [
 export default function FaqPage() {
   return (
     <>
+      <JsonLd
+        data={faqPageGraph(faqs, {
+          path: "/faqs",
+          title: "FAQs",
+          description,
+          crumb: "FAQs",
+        })}
+      />
       <PageHero
         crumb="FAQs"
         title="FAQs"

@@ -1,5 +1,7 @@
 import type { ReactNode } from "react";
+import { JsonLd } from "@/components/shared/JsonLd";
 import { PageHero } from "@/components/shared/PageHero";
+import { webPageGraph } from "@/lib/schema";
 
 type LegalPageProps = {
   crumb: string;
@@ -7,6 +9,8 @@ type LegalPageProps = {
   lede: string;
   children: ReactNode;
   compactTitle?: boolean;
+  path: string;
+  description: string;
 };
 
 export function LegalPage({
@@ -15,9 +19,19 @@ export function LegalPage({
   lede,
   children,
   compactTitle,
+  path,
+  description,
 }: LegalPageProps) {
   return (
     <>
+      <JsonLd
+        data={webPageGraph({
+          path,
+          title: crumb,
+          description,
+          crumb,
+        })}
+      />
       <PageHero
         crumb={crumb}
         title={title}

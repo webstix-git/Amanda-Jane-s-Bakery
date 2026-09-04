@@ -1,13 +1,17 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { LegalPage } from "@/components/shared/LegalPage";
+import { pageMetadata } from "@/lib/seo";
 import { site } from "@/lib/site";
 
-export const metadata: Metadata = {
+const description =
+  "How Amanda Jane's Bakery keeps menu, ordering, and contact information clear for customers and online tools.";
+
+export const metadata: Metadata = pageMetadata({
+  path: "/ai-readiness-service-index",
   title: "AI Readiness Service Index",
-  description:
-    "How Amanda Jane's Bakery keeps menu, ordering, and contact information clear for customers and online tools.",
-};
+  description,
+});
 
 const services = [
   {
@@ -45,6 +49,8 @@ const services = [
 export default function AiReadinessServiceIndexPage() {
   return (
     <LegalPage
+      path="/ai-readiness-service-index"
+      description={description}
       crumb="AI Readiness Service Index"
       title="AI Readiness Service Index"
       lede="How customers and online tools can find accurate bakery information."

@@ -1,17 +1,23 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { LegalPage } from "@/components/shared/LegalPage";
+import { pageMetadata } from "@/lib/seo";
 import { site } from "@/lib/site";
 
-export const metadata: Metadata = {
+const description =
+  "How Amanda Jane's Bakery collects, uses, and protects information from visitors and custom order inquiries.";
+
+export const metadata: Metadata = pageMetadata({
+  path: "/privacy-policy",
   title: "Privacy Policy",
-  description:
-    "How Amanda Jane's Bakery collects, uses, and protects information from visitors and custom order inquiries.",
-};
+  description,
+});
 
 export default function PrivacyPolicyPage() {
   return (
     <LegalPage
+      path="/privacy-policy"
+      description={description}
       crumb="Privacy Policy"
       title="Privacy Policy"
       lede="What information we collect and how we use it."

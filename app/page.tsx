@@ -1,10 +1,22 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { OrderForm } from "@/components/forms/OrderForm";
 import { CookieRail } from "@/components/home/CookieRail";
 import { HeroSlider } from "@/components/home/HeroSlider";
+import { JsonLd } from "@/components/shared/JsonLd";
 import { CheckIcon, FacebookIcon, InstagramIcon } from "@/components/ui/Icons";
+import { webPageGraph } from "@/lib/schema";
+import { pageMetadata } from "@/lib/seo";
 import { site } from "@/lib/site";
+
+const homeDescription =
+  "Appointment-only bakery in St. Joseph, Michigan specializing in hand-decorated sugar cookies and custom cakes. Serving Berrien County weddings, celebrations, and corporate orders.";
+
+export const metadata: Metadata = pageMetadata({
+  path: "/",
+  description: homeDescription,
+});
 
 const cookies = [
   {
@@ -47,6 +59,14 @@ const cookies = [
 export default function HomePage() {
   return (
     <>
+      <JsonLd
+        data={webPageGraph({
+          path: "/",
+          title:
+            "Amanda Jane's Bakery | Custom Sugar Cookies & Cakes in St. Joseph, MI",
+          description: homeDescription,
+        })}
+      />
       <section id="top" className="hero">
         <HeroSlider />
         <div className="hero-overlay" />

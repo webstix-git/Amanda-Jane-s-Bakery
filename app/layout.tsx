@@ -4,6 +4,9 @@ import type { ReactNode } from "react";
 import { BackToTop } from "@/components/layout/BackToTop";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
+import { JsonLd } from "@/components/shared/JsonLd";
+import { siteGraph } from "@/lib/schema";
+import { canonicalUrl } from "@/lib/seo";
 import { site } from "@/lib/site";
 import "./globals.css";
 
@@ -36,10 +39,13 @@ export const metadata: Metadata = {
     "wedding cookies Michigan",
     "custom bakery St Joseph",
   ],
+  alternates: {
+    canonical: canonicalUrl("/"),
+  },
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: site.url,
+    url: canonicalUrl("/"),
     siteName: site.name,
     title: "Amanda Jane's Bakery | St. Joseph, Michigan",
     description:
@@ -53,27 +59,6 @@ export const metadata: Metadata = {
   },
 };
 
-const bakerySchema = {
-  "@context": "https://schema.org",
-  "@type": "Bakery",
-  name: site.name,
-  slogan: site.tagline,
-  image: `${site.url}/images/wedding-cake.jpg`,
-  telephone: site.phoneDisplay,
-  email: site.email,
-  url: site.url,
-  address: {
-    "@type": "PostalAddress",
-    streetAddress: site.address.street,
-    addressLocality: site.address.city,
-    addressRegion: site.address.state,
-    postalCode: site.address.zip,
-    addressCountry: "US",
-  },
-  areaServed: site.address.region,
-  sameAs: [site.facebook, site.instagram],
-};
-
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en" className={`${jost.variable} ${karla.variable}`}>
@@ -85,10 +70,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <main id="main">{children}</main>
         <Footer />
         <BackToTop />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(bakerySchema) }}
-        />
+        <JsonLd data={siteGraph()} />
       </body>
     </html>
   );

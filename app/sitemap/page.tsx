@@ -2,16 +2,23 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { LegalPage } from "@/components/shared/LegalPage";
 import { footerLegal, sitePages } from "@/lib/legal";
+import { pageMetadata } from "@/lib/seo";
 import { site } from "@/lib/site";
 
-export const metadata: Metadata = {
+const description =
+  "Browse all pages on Amanda Jane's Bakery in St. Joseph, Michigan.";
+
+export const metadata: Metadata = pageMetadata({
+  path: "/sitemap",
   title: "Sitemap",
-  description: "Browse all pages on Amanda Jane's Bakery in St. Joseph, Michigan.",
-};
+  description,
+});
 
 export default function SitemapPage() {
   return (
     <LegalPage
+      path="/sitemap"
+      description={description}
       crumb="Sitemap"
       title="Sitemap"
       lede="Every page on the site, in one place."

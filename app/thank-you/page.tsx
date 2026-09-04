@@ -1,18 +1,32 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { JsonLd } from "@/components/shared/JsonLd";
 import { PageHero } from "@/components/shared/PageHero";
+import { webPageGraph } from "@/lib/schema";
+import { pageMetadata } from "@/lib/seo";
 import { site } from "@/lib/site";
 
-export const metadata: Metadata = {
+const description =
+  "We received your message at Amanda Jane's Bakery and will be in touch within two business days.";
+
+export const metadata: Metadata = pageMetadata({
+  path: "/thank-you",
   title: "Thank You",
-  description:
-    "We received your message at Amanda Jane's Bakery and will be in touch within two business days.",
-  robots: { index: false, follow: false },
-};
+  description,
+  index: false,
+});
 
 export default function ThankYouPage() {
   return (
     <>
+      <JsonLd
+        data={webPageGraph({
+          path: "/thank-you",
+          title: "Thank You",
+          description,
+          crumb: "Thank You",
+        })}
+      />
       <PageHero
         crumb="Thank You"
         title="Thank You"

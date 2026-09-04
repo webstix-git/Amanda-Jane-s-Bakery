@@ -1,17 +1,23 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { LegalPage } from "@/components/shared/LegalPage";
+import { pageMetadata } from "@/lib/seo";
 import { site } from "@/lib/site";
 
-export const metadata: Metadata = {
+const description =
+  "How Amanda Jane's Bakery uses artificial intelligence in website content, communications, and custom order workflows.";
+
+export const metadata: Metadata = pageMetadata({
+  path: "/ai-policy",
   title: "AI Policy",
-  description:
-    "How Amanda Jane's Bakery uses artificial intelligence in website content, communications, and custom order workflows.",
-};
+  description,
+});
 
 export default function AiPolicyPage() {
   return (
     <LegalPage
+      path="/ai-policy"
+      description={description}
       crumb="AI Policy"
       title="AI Policy"
       lede="How we use AI tools and where people stay in charge."
