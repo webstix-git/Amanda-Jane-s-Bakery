@@ -1,6 +1,7 @@
 "use client";
 
 import { FormEvent, useState } from "react";
+import { forms, thankYouPath, thankYouUrl } from "@/lib/forms";
 
 export function ContactForm() {
   const [status, setStatus] = useState("");
@@ -14,22 +15,27 @@ export function ContactForm() {
     setStatus("Sending your message...");
 
     try {
-      const res = await fetch("/api/contact", {
+      const res = await fetch(forms.contact, {
         method: "POST",
         body: data,
       });
-      if (!res.ok) throw new Error("Request failed");
-      setStatus("Thanks for your message. We'll be in touch within two business days.");
-      form.reset();
+      if (!res.ok && !res.redirected) throw new Error("Request failed");
+      window.location.assign(thankYouPath);
     } catch {
       setStatus("We couldn't send your message. Please call or email us instead.");
-    } finally {
       setSending(false);
     }
   }
 
   return (
-    <form className="order-form" onSubmit={onSubmit}>
+    <form
+      className="order-form"
+      action={forms.contact}
+      method="POST"
+      onSubmit={onSubmit}
+    >
+      <input type="hidden" name="redirect" value={thankYouUrl} />
+
       <label className="field">
         Name
         <input type="text" name="name" required placeholder="Your name" />

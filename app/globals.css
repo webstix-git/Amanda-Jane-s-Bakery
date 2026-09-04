@@ -94,6 +94,53 @@ button {
   left: 8px;
 }
 
+.back-to-top {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 70;
+  width: 52px;
+  height: 52px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  background: var(--gold);
+  color: var(--black);
+  border: 0;
+  border-radius: var(--radius);
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(10px);
+  transition:
+    opacity 0.25s ease,
+    transform 0.25s ease,
+    visibility 0.25s ease,
+    background 0.2s ease;
+}
+
+.back-to-top.is-visible {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: none;
+}
+
+.back-to-top:hover {
+  background: var(--gold-hover);
+}
+
+.back-to-top:focus-visible {
+  outline: 2px solid var(--ivory);
+  outline-offset: 3px;
+}
+
+.back-to-top svg {
+  width: 22px;
+  height: 22px;
+}
+
 /* ── Header ── */
 .site-header {
   position: fixed;
@@ -2173,6 +2220,26 @@ h3 {
   color: var(--ivory);
 }
 
+.thank-you {
+  max-width: 720px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.thank-you h2 {
+  font-size: clamp(32px, 3.4vw, 50px);
+  line-height: 1.12;
+  color: var(--ink);
+  margin: 0;
+}
+
+.thank-you .ink-p a {
+  color: var(--gold-dark);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 /* ── Responsive ── */
 @media (min-width: 1900px) {
   .hero-copy {
@@ -2265,6 +2332,21 @@ h3 {
 
   .hero-copy h1 {
     font-size: clamp(36px, 8vw, 56px);
+  }
+
+  .hero-btn-row {
+    flex-direction: column;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 14px;
+    width: 100%;
+  }
+
+  .hero-facebook-note {
+    display: block;
+    white-space: normal;
+    width: 100%;
+    max-width: none;
   }
 
   .hero-photo {
@@ -2539,17 +2621,30 @@ h3 {
   }
 
   .hero-btn-row .btn-ghost {
-    width: auto;
+    width: 100%;
   }
 
   .hero-btn-row {
-    flex-wrap: nowrap;
-    gap: 14px;
+    flex-direction: column;
+    flex-wrap: wrap;
+    align-items: stretch;
+    gap: 12px;
+    width: 100%;
   }
 
   .hero-facebook-note {
+    display: block;
     font-size: 14px;
-    white-space: nowrap;
+    white-space: normal;
+    width: 100%;
+    max-width: none;
+  }
+
+  .back-to-top {
+    right: 16px;
+    bottom: 16px;
+    width: 46px;
+    height: 46px;
   }
 
   .footer-legal-line {

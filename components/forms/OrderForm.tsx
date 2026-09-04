@@ -1,6 +1,7 @@
 "use client";
 
 import { FormEvent, useState } from "react";
+import { forms, thankYouPath, thankYouUrl } from "@/lib/forms";
 
 const items = [
   { value: "cookies", label: "Decorated sugar cookies" },
@@ -24,23 +25,28 @@ export function OrderForm() {
     setStatus("Sending your request...");
 
     try {
-      const res = await fetch("/api/order", {
+      const res = await fetch(forms.catering, {
         method: "POST",
         body: data,
       });
-      if (!res.ok) throw new Error("Request failed");
-      setStatus("Thanks for your order request. We'll be in touch within two business days.");
-      form.reset();
-      setFileName("");
+      if (!res.ok && !res.redirected) throw new Error("Request failed");
+      window.location.assign(thankYouPath);
     } catch {
       setStatus("We couldn't send your order request. Please call or email us instead.");
-    } finally {
       setSending(false);
     }
   }
 
   return (
-    <form className="order-form" onSubmit={onSubmit}>
+    <form
+      className="order-form"
+      action={forms.catering}
+      method="POST"
+      encType="multipart/form-data"
+      onSubmit={onSubmit}
+    >
+      <input type="hidden" name="redirect" value={thankYouUrl} />
+
       <div className="form-row">
         <label className="field">
           Name
