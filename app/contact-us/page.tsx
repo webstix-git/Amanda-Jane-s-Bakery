@@ -115,8 +115,8 @@ export default function ContactPage() {
         </div>
         <div className="market-photo">
           <Image
-            src="/images/market-people.jpg"
-            alt="Customers at a local market holding decorated cookies"
+            src="/images/thanksgiving-pie-cookies.jpg"
+            alt="Decorated Thanksgiving pie-slice cookies surrounding a Give thanks cookie"
             fill
             sizes="50vw"
           />

@@ -168,8 +168,8 @@ export default function AboutPage() {
         </div>
         <div className="market-photo">
           <Image
-            src="/images/market-people.jpg"
-            alt="Customers holding decorated bunny cookies at a market"
+            src="/images/thanksgiving-pie-cookies.jpg"
+            alt="Decorated Thanksgiving pie-slice cookies surrounding a Give thanks cookie"
             fill
             sizes="50vw"
           />
