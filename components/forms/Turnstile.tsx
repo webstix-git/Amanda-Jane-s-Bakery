@@ -24,6 +24,7 @@ type TurnstileApi = {
   ) => string;
   reset: (widgetId?: string) => void;
   remove: (widgetId?: string) => void;
+  getResponse: (widgetId?: string) => string | undefined;
 };
 
 declare global {
@@ -43,7 +44,8 @@ type TurnstileProps = {
 };
 
 const SCRIPT_ID = "cf-turnstile-script";
-const SCRIPT_SRC = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
+const SCRIPT_SRC =
+  "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
 
 function loadTurnstileScript() {
   if (typeof window === "undefined") return Promise.resolve();
@@ -61,7 +63,9 @@ function loadTurnstileScript() {
       window.setTimeout(() => waitForApi(attempt + 1), 50);
     };
 
-    const existing = document.getElementById(SCRIPT_ID) as HTMLScriptElement | null;
+    const existing = document.getElementById(
+      SCRIPT_ID,
+    ) as HTMLScriptElement | null;
     if (existing) {
       waitForApi();
       return;
@@ -78,19 +82,35 @@ function loadTurnstileScript() {
   });
 }
 
+function readWidgetToken(
+  widgetId: string | null,
+  container: HTMLDivElement | null,
+) {
+  const fromApi =
+    widgetId && window.turnstile
+      ? window.turnstile.getResponse(widgetId)?.trim()
+      : "";
+  if (fromApi) return fromApi;
+
+  const fromField = container
+    ?.querySelector<HTMLInputElement | HTMLTextAreaElement>(
+      "[name='cf-turnstile-response']",
+    )
+    ?.value.trim();
+  return fromField || "";
+}
+
 export const Turnstile = forwardRef<TurnstileHandle, TurnstileProps>(
   function Turnstile({ siteKey: siteKeyProp, onTokenChange }, ref) {
     const containerRef = useRef<HTMLDivElement>(null);
     const widgetIdRef = useRef<string | null>(null);
     const tokenRef = useRef("");
     const [siteKey, setSiteKey] = useState(siteKeyProp?.trim() ?? "");
-    const [token, setTokenState] = useState("");
     const onTokenChangeRef = useRef(onTokenChange);
     onTokenChangeRef.current = onTokenChange;
 
     const setToken = useCallback((next: string) => {
       tokenRef.current = next;
-      setTokenState(next);
       onTokenChangeRef.current?.(next);
     }, []);
 
@@ -103,7 +123,9 @@ export const Turnstile = forwardRef<TurnstileHandle, TurnstileProps>(
             window.turnstile.reset(widgetIdRef.current);
           }
         },
-        getToken: () => tokenRef.current,
+        getToken: () =>
+          readWidgetToken(widgetIdRef.current, containerRef.current) ||
+          tokenRef.current,
       }),
       [setToken],
     );
@@ -130,21 +152,18 @@ export const Turnstile = forwardRef<TurnstileHandle, TurnstileProps>(
     }, [siteKeyProp]);
 
     useEffect(() => {
-      if (!siteKey) return;
+      if (!siteKey || !containerRef.current) return;
 
       let cancelled = false;
+      const container = containerRef.current;
 
       async function mount() {
         try {
           await loadTurnstileScript();
-          if (cancelled || !containerRef.current || !window.turnstile) return;
+          if (cancelled || !window.turnstile) return;
 
-          if (widgetIdRef.current) {
-            window.turnstile.remove(widgetIdRef.current);
-            widgetIdRef.current = null;
-          }
-
-          widgetIdRef.current = window.turnstile.render(containerRef.current, {
+          container.innerHTML = "";
+          widgetIdRef.current = window.turnstile.render(container, {
             sitekey: siteKey,
             theme: "light",
             size: "flexible",
@@ -164,16 +183,12 @@ export const Turnstile = forwardRef<TurnstileHandle, TurnstileProps>(
         cancelled = true;
         if (widgetIdRef.current && window.turnstile) {
           window.turnstile.remove(widgetIdRef.current);
-          widgetIdRef.current = null;
         }
+        widgetIdRef.current = null;
+        setToken("");
       };
     }, [setToken, siteKey]);
 
-    return (
-      <div className="turnstile-field">
-        <div ref={containerRef} className="turnstile-widget" />
-        <input type="hidden" name="cf-turnstile-response" value={token} readOnly />
-      </div>
-    );
+    return <div ref={containerRef} className="turnstile-widget" />;
   },
 );

@@ -2,7 +2,7 @@
 
 import { FormEvent, useRef, useState } from "react";
 import { Turnstile, type TurnstileHandle } from "@/components/forms/Turnstile";
-import { ensureCaptcha } from "@/lib/ensure-captcha";
+import { captchaErrorMessage, ensureCaptcha, tokenFromForm } from "@/lib/ensure-captcha";
 import { forms, thankYouPath, thankYouUrl } from "@/lib/forms";
 
 export function ContactForm({ siteKey }: { siteKey?: string }) {
@@ -13,10 +13,9 @@ export function ContactForm({ siteKey }: { siteKey?: string }) {
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const form = e.currentTarget;
+    const token = tokenFromForm(form, turnstileRef.current);
     const data = new FormData(form);
-    const token =
-      turnstileRef.current?.getToken() ||
-      String(data.get("cf-turnstile-response") || "");
+    if (token) data.set("cf-turnstile-response", token);
 
     setSending(true);
     setStatus("Sending your message...");
@@ -32,9 +31,10 @@ export function ContactForm({ siteKey }: { siteKey?: string }) {
     } catch (err) {
       turnstileRef.current?.reset();
       setStatus(
-        err instanceof Error && err.message === "captcha"
-          ? "Please complete the captcha and try again."
-          : "We couldn't send your message. Please call or email us instead.",
+        captchaErrorMessage(
+          err,
+          "We couldn't send your message. Please call or email us instead.",
+        ),
       );
       setSending(false);
     }
