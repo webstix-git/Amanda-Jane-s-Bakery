@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
 import { OrderForm } from "@/components/forms/OrderForm";
 import { CookieRail } from "@/components/home/CookieRail";
 import { HeroSlider } from "@/components/home/HeroSlider";
