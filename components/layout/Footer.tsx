@@ -7,11 +7,10 @@ import { site } from "@/lib/site";
 const exploreLeft = [
   { href: "/", label: "Home" },
   { href: "/about-us", label: "About Us" },
-  { href: "/menu", label: "Menu" },
+  { href: "/catering", label: "Catering" },
 ];
 
 const exploreRight = [
-  { href: "/catering", label: "Catering" },
   { href: "/faqs", label: "FAQs" },
   { href: "/contact-us", label: "Contact Us" },
 ];

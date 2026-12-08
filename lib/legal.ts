@@ -8,7 +8,6 @@ export const footerLegal = [
 export const sitePages = [
   { href: "/", label: "Home" },
   { href: "/about-us", label: "About Us" },
-  { href: "/menu", label: "Menu" },
   { href: "/catering", label: "Catering" },
   { href: "/faqs", label: "FAQs" },
   { href: "/contact-us", label: "Contact Us" },

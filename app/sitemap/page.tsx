@@ -3,7 +3,6 @@ import Link from "next/link";
 import { LegalPage } from "@/components/shared/LegalPage";
 import { footerLegal, sitePages } from "@/lib/legal";
 import { pageMetadata } from "@/lib/seo";
-import { site } from "@/lib/site";
 
 const description =
   "Browse all pages on Amanda Jane's Bakery in St. Joseph, Michigan.";
@@ -43,14 +42,6 @@ export default function SitemapPage() {
         ))}
       </ul>
 
-      <h2>Files</h2>
-      <ul className="legal-links">
-        <li>
-          <a href={site.menuPdf} download>
-            Current menu PDF
-          </a>
-        </li>
-      </ul>
     </LegalPage>
   );
 }

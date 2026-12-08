@@ -82,9 +82,6 @@ export default function HomePage() {
             made for celebrations across Berrien County.
           </p>
           <div className="btn-row hero-btn-row">
-            <Link href="/menu" className="btn-ghost">
-              View the Menu
-            </Link>
             <a
               href={site.facebook}
               target="_blank"

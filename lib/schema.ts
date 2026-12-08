@@ -26,7 +26,6 @@ export function bakerySchema(): JsonLd {
     email: site.email,
     priceRange: "$$",
     currenciesAccepted: "USD",
-    hasMenu: canonicalUrl("/menu"),
     address: {
       "@type": "PostalAddress",
       streetAddress: site.address.street,

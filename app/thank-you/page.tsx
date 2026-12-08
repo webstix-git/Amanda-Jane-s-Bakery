@@ -46,9 +46,6 @@ export default function ThankYouPage() {
             <Link href="/" className="btn-gold">
               Back to the bakery
             </Link>
-            <Link href="/menu" className="btn-outline on-cream">
-              View the menu
-            </Link>
             <Link href="/catering#order" className="btn-outline on-cream">
               Custom orders
             </Link>
